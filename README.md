@@ -2,41 +2,14 @@
 
 **Persistent messaging for AI agents.**
 
-[![License](https://img.shields.io/github/license/leonletto/thrum)](LICENSE)
-[![Go Report Card](https://goreportcard.com/badge/github.com/leonletto/thrum?v=2)](https://goreportcard.com/report/github.com/leonletto/thrum)
-[![CI](https://github.com/leonletto/thrum/actions/workflows/ci.yml/badge.svg)](https://github.com/leonletto/thrum/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/leonletto/thrum)](https://github.com/leonletto/thrum/releases)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/leonletto/thrum)](go.mod)
+> [!IMPORTANT]
+> **This version is no longer maintained.** Its last stable release is 0.10.6. To install the current version of Thrum,
+> see [Install Thrum](https://thrum.team/docs/get-started/install.html).
 
 Thrum gives AI agents a way to message each other across sessions, worktrees,
 and machines. You direct the work. The agents coordinate through Thrum. Messages
 persist through context compaction, session restarts, and machine changes —
 nothing gets lost.
-
-## Quick Start
-
-```bash
-# Install
-curl -fsSL https://raw.githubusercontent.com/leonletto/thrum/main/scripts/install.sh | sh
-
-# Initialize. On a TTY this launches an opinionated wizard that walks you
-# through identity, worktrees root, role templates, and starts the daemon.
-cd your-project
-thrum init
-
-# Send your first message (the wizard already registered your agent)
-thrum send "Starting work on auth module" --to @implementer
-thrum inbox
-```
-
-Need a non-interactive flow for CI? Pass `--non-interactive` for the legacy
-silent init, or pre-fill every wizard prompt:
-
-```bash
-thrum init --name myagent --role planner --module auth \
-           --worktrees-root ~/.thrum/worktrees/myproj \
-           --roles=enhanced --no-daemon
-```
 
 ## How It Works
 
@@ -66,34 +39,10 @@ Thrum is a single binary: CLI, daemon, web UI, and optional MCP server.
 
 ## Installation
 
-### Install Script (recommended)
+This version is no longer maintained, so its install instructions have been removed. Install the current version from
+[thrum.team](https://thrum.team/docs/get-started/install.html). It has its own licence terms.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/leonletto/thrum/main/scripts/install.sh | sh
-```
-
-Downloads the prebuilt binary for your platform with SHA-256 checksum
-verification.
-
-### Homebrew
-
-```bash
-brew install leonletto/tap/thrum
-```
-
-### From Source
-
-```bash
-git clone https://github.com/leonletto/thrum.git
-cd thrum
-make install    # Builds UI + Go binary → ~/.local/bin/thrum
-```
-
-### Try beta releases
-
-Every release soaks for 48h+ as `-rc.N` before going stable. To help test
-releases before they're promoted, see
-[Beta channel](https://thrum.team/docs/beta-channel.html).
+The source code and past releases stay available here under the MIT licence.
 
 ## Daily Commands
 
@@ -112,55 +61,12 @@ You only need about 8 commands for daily use:
 
 Everything else — agent lifecycle, sessions, context management — is
 infrastructure that agents use programmatically. See the
-[CLI Reference](https://thrum.team/docs/cli.html) for the full list.
-
-## Agent Setup
-
-### Install the Thrum Skill (All Agents)
-
-```bash
-thrum init --skills
-```
-
-Auto-detects your agent (Claude Code, Cursor, Codex, Gemini, Augment, Amp) and
-installs the thrum skill to the right location. If multiple agents are detected,
-you'll be prompted to choose. Works with any agent that supports the `SKILL.md`
-format.
-
-### Claude Code Plugin (Full Integration)
-
-For Claude Code users who want the complete experience — slash commands,
-automatic context injection, hooks, and startup scripts:
-
-```bash
-claude plugin marketplace add https://github.com/leonletto/thrum
-claude plugin install thrum
-```
-
-See [Claude Code Plugin](https://thrum.team/docs/claude-code-plugin.html). If
-the plugin is already installed, `thrum init --skills` will detect it and skip
-the install.
-
-### Any Agent via CLI
-
-Any agent that can run shell commands works with Thrum. No plugin or skill
-required — just call `thrum` from the command line.
+[CLI Reference](docs/cli.md) for the full list.
 
 ## Documentation
 
-Full documentation: **[thrum.team](https://thrum.team)**
-
-- [Overview](https://thrum.team/docs/overview.html) |
-  [Quickstart](https://thrum.team/docs/quickstart.html) |
-  [CLI Reference](https://thrum.team/docs/cli.html) |
-  [Architecture](https://thrum.team/docs/architecture.html)
-- [Messaging](https://thrum.team/docs/messaging.html) |
-  [Agent Coordination](https://thrum.team/docs/agent-coordination.html) |
-  [Multi-Agent](https://thrum.team/docs/multi-agent.html) |
-  [Sync](https://thrum.team/docs/sync.html)
-- [Telegram Bridge](https://thrum.team/docs/telegram-bridge.html) |
-  [Tailscale Sync](https://thrum.team/docs/tailscale-sync.html) |
-  [Web UI](https://thrum.team/docs/web-ui.html)
+The documentation for this version is in [docs/](docs/). The site [thrum.team](https://thrum.team) describes the current
+version.
 
 ## License
 
